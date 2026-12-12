@@ -3,10 +3,12 @@
 #   configFile: '~/.dsh/disk-guard.yaml'
 # 之后用工具 disk_guard set 或手改本文件即可换目录，无需动 patch、无需重启（set 即时生效）。
 
-downloadDir: 'E:\\dsh\\downloads'   # 下载/产物/导出/安装包目录
-cacheDir: 'E:\\dsh\\cache'           # 缓存根目录
-# tempDir: 'E:\\dsh\\cache\\tmp'     # 默认 <cacheDir>/tmp
-# npmCacheDir: 'E:\\dsh\\cache\\npm' # 默认 <cacheDir>/npm
+# 两项目录留空时，插件启动会自动挑剩余空间最大的非 C 盘；
+# 要固定位置就填自己的路径，相对路径以 DSH home 为基准，也支持 ~ 与 %VAR% 展开。
+downloadDir: ''                      # 留空 = 自动挑盘；也可填如 'D:\dsh\downloads'
+cacheDir: ''                         # 留空 = 自动挑盘；也可填如 'D:\dsh\cache'
+# tempDir: ''                        # 默认 <cacheDir>/tmp
+# npmCacheDir: ''                    # 默认 <cacheDir>/npm
 
 # 以下均为可选开关（默认值同 cordis.patch.yml）：
 # redirectEnv: true          # 设置 TMP/TEMP/TMPDIR/npm_config_cache

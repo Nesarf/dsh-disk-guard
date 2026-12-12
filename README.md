@@ -35,7 +35,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 **最后一步：重启 DSH（web GUI 或 headless）。** 启动日志出现
 
 ```
-[dsh-disk-guard] 就绪 ── 下载=E:\dsh\downloads | 缓存=E:\dsh\cache | 临时=E:\dsh\cache\tmp | home=E:\dsh-home
+[dsh-disk-guard] 就绪 ── 下载=D:\dsh\downloads | 缓存=D:\dsh\cache | 临时=D:\dsh\cache\tmp | home=D:\dsh-home
 ```
 
 即安装成功；之后每个会话第一条用户消息前都会出现【磁盘守护 · 路径纪律】提示词。
@@ -59,8 +59,8 @@ powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 1. **外置 YAML**（推荐，唯一推荐用户常改的文件）：`$DSH_HOME/disk-guard.yaml`
 
 ```yaml
-downloadDir: 'E:\\dsh\\downloads'
-cacheDir: 'E:\\dsh\\cache'
+downloadDir: 'D:\dsh\downloads'
+cacheDir: 'D:\dsh\cache'
 # tempDir: ''        # 默认 <cacheDir>/tmp
 # npmCacheDir: ''    # 默认 <cacheDir>/npm
 # redirectEnv: true  # 设置 TMP/TEMP/TMPDIR/npm_config_cache
@@ -72,7 +72,7 @@ cacheDir: 'E:\\dsh\\cache'
 ```
 
 2. **patch 行 config**：`cordis.patch.yml` 里本插件的 `config:` 段（重装会被脚本覆盖）。
-3. **自动兜底**：什么都不配 → 挑剩余空间最大的非 C 盘（如 `E:\dsh\downloads`、`E:\dsh\cache`）。
+3. **自动兜底**：什么都不配 → 挑剩余空间最大的非 C 盘（如 `D:\dsh\downloads`、`D:\dsh\cache`）。
 
 路径支持 `~`（用户主目录）与 `%VAR%` 展开；相对路径以 DSH home 为基准。
 
@@ -84,7 +84,7 @@ cacheDir: 'E:\\dsh\\cache'
 - `disk_guard {action:"clean", scope:"temp"|"npm"|"all"}`：清理超过 `olderThanDays`（默认 maxAgeDays）的文件
   - `scope:"downloads"` 需要 `force:true`（下载产物属用户数据，二次确认）
   - 清理**只发生在插件自己管理的目录内**，绝不动目录外任何文件
-- `disk_guard {action:"set", downloadDir:"E:\\dsh\\dl", cacheDir:"E:\\dsh\\cache"}`：写入外置 configFile 并即时生效（需已配置 configFile）
+- `disk_guard {action:"set", downloadDir:"D:\\dsh\\dl", cacheDir:"D:\\dsh\\cache"}`：写入外置 configFile 并即时生效（需已配置 configFile）
 
 ## 提示词（你要的那段）
 
@@ -110,8 +110,8 @@ cacheDir: 'E:\\dsh\\cache'
 ```text
 【磁盘纪律】你运行在 Windows 上，必须遵守以下路径规则（首次执行先向用户确认下载目录与缓存目录，
 并把确认结果写进工作区 .dsh-disk-policy.yaml 供以后复用）：
-1. 所有下载、导出、安装包、产物、大文件保存到用户指定的下载目录（推荐非 C 盘，如 E:\dsh\downloads）。
-2. 所有临时文件、缓存、中间产物放用户指定的缓存目录（如 E:\dsh\cache\tmp），用后即清。
+1. 所有下载、导出、安装包、产物、大文件保存到用户指定的下载目录（推荐非 C 盘，如 D:\dsh\downloads）。
+2. 所有临时文件、缓存、中间产物放用户指定的缓存目录（如 D:\dsh\cache\tmp），用后即清。
 3. 禁止向 C 盘写入任何大文件/缓存/临时文件（%TEMP%、C:\Users\*\Temp、C:\Windows\Temp、桌面、文档、用户目录）。
 4. 用户未指定路径时默认走 1、2 条；被问磁盘占用时给出目录清单与实际占用，不要凭空回答。
 5. 每次会话结束前检查：是否有本可删的大临时文件残留，有就清理并汇报。

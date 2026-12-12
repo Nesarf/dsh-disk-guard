@@ -20,7 +20,7 @@ Disk guard for DeepSeek Harness (DSH): redirects downloads, artifacts, caches an
 # inside the repo (after building lib/index.js):
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 # or with explicit dirs:
-powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -DownloadDir 'E:\dsh\downloads' -CacheDir 'E:\dsh\cache'
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -DownloadDir 'D:\dsh\downloads' -CacheDir 'D:\dsh\cache'
 ```
 
 The script copies the plugin into `<profile>/vendor/dsh-disk-guard`, writes `$DSH_HOME/disk-guard.yaml` (the file you edit to change dirs), wires it into the profile's `package.json` (dependency + `dsh.profile.bundles`), runs `pnpm install`, and installs the `disk-guard` skill. Restart DSH and watch for `[dsh-disk-guard] 就绪` in the log.
@@ -31,8 +31,8 @@ Priority: **external YAML > patch config > defaults**.
 
 - External file (recommended): `$DSH_HOME/disk-guard.yaml`
 ```yaml
-downloadDir: 'E:\dsh\downloads'
-cacheDir: 'E:\dsh\cache'
+downloadDir: 'D:\dsh\downloads'
+cacheDir: 'D:\dsh\cache'
 ```
 - Patch config: the `config:` block in `cordis.patch.yml` (`configFile` points at the external file).
 - Paths support `~` and `%VAR%`; relative paths resolve against the DSH home.

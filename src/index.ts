@@ -682,7 +682,7 @@ export async function apply(ctx: any, config: DiskGuardConfig) {
   )
   if (r.warnC && r.dshHomeOnC) {
     ctx.logger.warn(
-      `[dsh-disk-guard] 警告：DSH 主目录 ${r.dshHome} 位于 C 盘。建议把 DSH_HOME 环境变量设到其他盘（如 E:\\dsh-home）并迁移数据，运行插件自带 scripts/migrate-c-drive.ps1 可一键完成。`,
+      `[dsh-disk-guard] 警告：DSH 主目录 ${r.dshHome} 位于 C 盘。建议把 DSH_HOME 环境变量设到其他非 C 盘并迁移数据，运行插件自带 scripts/migrate-c-drive.ps1 可一键完成。`,
     )
   }
 }

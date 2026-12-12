@@ -1,7 +1,7 @@
-﻿# dsh-disk-guard 一键安装脚本
+# dsh-disk-guard 一键安装脚本
 # 用法：
 #   powershell -ExecutionPolicy Bypass -File scripts\install.ps1
-#   powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -DownloadDir 'E:\dsh\downloads' -CacheDir 'E:\dsh\cache'
+#   powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -DownloadDir 'D:\dsh\downloads' -CacheDir 'D:\dsh\cache'
 # 参数：
 #   -PluginSource   插件包目录（含 package.json），默认脚本所在目录的上一级
 #   -ProfileDir     dsh profile 目录，默认 $DSH_HOME\profiles\web

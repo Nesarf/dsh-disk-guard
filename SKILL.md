@@ -19,5 +19,5 @@ whenToUse: 用户提到下载目录、缓存目录、C 盘满了、磁盘占用�
 ## DSH home 在 C 盘时的迁移
 
 - 检查 $DSH_HOME 是否落在 C 盘（默认 C:\Users\<user>\.dsh）。
-- 若在 C 盘：建议运行插件安装包里的 scripts/migrate-c-drive.ps1，它会把 DSH_HOME 设为其他盘（如 E:\dsh-home）、迁移旧数据并可选清理 C 盘临时垃圾。
+- 若在 C 盘：建议运行插件安装包里的 scripts/migrate-c-drive.ps1，它会把 DSH_HOME 设为其他盘（如 D:\dsh-home）、迁移旧数据并可选清理 C 盘临时垃圾。
 - 迁移前先确认 DSH 未在运行。
