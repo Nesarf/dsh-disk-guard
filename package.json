@@ -47,5 +47,8 @@
   },
   "devDependencies": {
     "esbuild": "^0.25.0"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
   }
 }

@@ -7,9 +7,11 @@
       name: 'dsh-disk-guard'
       config:
         enabled: true
-        # downloadDir: 'E:\\dsh\\downloads'   # 取消注释即指定下载目录
-        # cacheDir: 'E:\\dsh\\cache'           # 取消注释即指定缓存目录
-        # configFile: '~/.dsh/disk-guard.yaml'   # 外置配置文件（优先级最高，disk_guard set 会写它）
+        # 2026-11-25：统一收拢到 D:\DaShaoHuo 这一个根下（下载 + 缓存），
+        # 并且接上外置 configFile，使 disk_guard set 能持久化修改。
+        downloadDir: 'D:\DaShaoHuo\downloads'
+        cacheDir: 'D:\DaShaoHuo\cache'
+        configFile: 'D:\LetMeGo\dsh-home\disk-guard.yaml'
         # tempDir: ''                            # 默认 <cacheDir>/tmp
         # npmCacheDir: ''                        # 默认 <cacheDir>/npm
         redirectEnv: true
